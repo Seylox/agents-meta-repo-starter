@@ -1,0 +1,13 @@
+.DS_Store
+.idea/
+.claude/
+__pycache__/
+*.pyc
+
+# Rendered slides are committed on purpose; Quarto build leftovers are not.
+talk/slides_files/
+talk/.quarto/
+
+# Large screencasts go to a release asset, not the tree.
+demo/recording/*.mp4
+demo/recording/*.mov

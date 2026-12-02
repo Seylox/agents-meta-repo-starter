@@ -1,0 +1,3 @@
+{"created": "2026-07-29T10:00:00+02:00", "author": "roy", "kind": "transition", "from": "To Do", "to": "In Progress"}
+{"id": "f31c9d02", "created": "2026-08-26T13:15:00+02:00", "author": "roy", "kind": "comment", "internal": false, "body": "All five MRs merged. Flutter plugin 2.1.0 shipped with the SDK pin at 3.2.0 before the 3.2.0 SDK tag existed for about a day; two integrators hit the broken pin. Post-mortem and the new release-order rule are in the domain archive."}
+{"created": "2026-09-02T14:10:00+02:00", "author": "ava", "kind": "transition", "from": "In Review", "to": "Done"}

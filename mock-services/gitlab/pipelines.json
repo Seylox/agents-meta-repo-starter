@@ -1,0 +1,9 @@
+{
+  "default_status": "success",
+  "branches": {
+    "handback/car/sdks/car-sdk-ios@fix/CAR-137-clamp-sensitivity": {
+      "status": "failed",
+      "failed_jobs": ["unit-tests (ios-simulator)"]
+    }
+  }
+}

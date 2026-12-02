@@ -1,0 +1,7 @@
+{"ts": "1792512000.000100", "user": "jirabot", "text": "Ava created CAR-140: Configurable compare timeout across the Car stack. Assigned to you."}
+{"ts": "1792512300.000200", "user": "jirabot", "text": "Ava created CAR-141, CAR-142, CAR-143, CAR-144, CAR-145 under CAR-140. Assigned to you."}
+{"ts": "1792573200.000300", "user": "jirabot", "text": "Eliza commented on SUP-77: Thank you for the detailed logs. We have confirmed the cause (a fixed comparison ceil..."}
+{"ts": "1792762800.000400", "user": "jirabot", "text": "Ava created HOME-31: Room inspection should allow rooms marked \"no access\" at move-out. Assigned to you."}
+{"ts": "1793104200.000500", "user": "jirabot", "text": "Ava commented on CAR-140: Sprint planning: CAR-141 to CAR-145 pulled in. Dave owns the epic. Core first, please; la..."}
+{"ts": "1793288700.000600", "user": "jirabot", "text": "Sam transitioned CAR-137 from In Progress to In Review."}
+{"ts": "1793288760.000700", "user": "jirabot", "text": "Sam commented on CAR-137: MR !41 is up, review requested from Dave. Clamps and logs a warning; no API change."}

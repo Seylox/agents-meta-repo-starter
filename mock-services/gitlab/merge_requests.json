@@ -1,0 +1,135 @@
+[
+  {
+    "iid": 31,
+    "project": "handback/core/handback-core",
+    "title": "feat(CAR-99)!: add ignore_glare to CompareConfig",
+    "description": "## Summary\n- Region.glare flag, ignore_glare on CompareConfig (default on)\n- schema 1.3.0 to 1.4.0\n\n## Test plan\n- glare regions dropped by default; kept with ignore_glare=False\n\nTicket: CAR-99",
+    "source_branch": "feature/CAR-99-ignore-glare",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-08-08T10:00:00+02:00",
+    "updated_at": "2026-08-12T11:30:00+02:00"
+  },
+  {
+    "iid": 58,
+    "project": "handback/car/sdks/car-sdk-android",
+    "title": "feat(CAR-100): adopt core schema 1.4.0, flag glare in capture",
+    "description": "## Summary\n- REQUIRED_CORE_SCHEMA 1.4.0, SDK 3.2.0\n- capture marks glare regions\n\nTicket: CAR-100",
+    "source_branch": "feature/CAR-100-glare",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-08-14T09:00:00+02:00",
+    "updated_at": "2026-08-20T16:00:00+02:00"
+  },
+  {
+    "iid": 36,
+    "project": "handback/car/sdks/car-sdk-ios",
+    "title": "feat(CAR-101): adopt core schema 1.4.0, flag glare in capture",
+    "description": "## Summary\n- REQUIRED_CORE_SCHEMA 1.4.0, SDK 3.2.0\n- capture marks glare regions\n\nTicket: CAR-101",
+    "source_branch": "feature/CAR-101-glare",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "sam"
+    ],
+    "created_at": "2026-08-14T09:30:00+02:00",
+    "updated_at": "2026-08-24T15:10:00+02:00"
+  },
+  {
+    "iid": 27,
+    "project": "handback/car/wrappers/car-wrapper-flutter",
+    "title": "feat(CAR-102): expose ignoreGlare",
+    "description": "## Summary\n- REQUIRED_SDK_VERSION 3.2.0, plugin 2.1.0\n- ignoreGlare option\n\nTicket: CAR-102",
+    "source_branch": "feature/CAR-102-ignore-glare",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-08-22T10:00:00+02:00",
+    "updated_at": "2026-08-25T14:00:00+02:00"
+  },
+  {
+    "iid": 24,
+    "project": "handback/car/wrappers/car-wrapper-reactnative",
+    "title": "feat(CAR-103): expose ignoreGlare",
+    "description": "## Summary\n- REQUIRED_SDK_VERSION 3.2.0, plugin 2.1.0\n- ignoreGlare option\n\nTicket: CAR-103",
+    "source_branch": "feature/CAR-103-ignore-glare",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-08-26T09:00:00+02:00",
+    "updated_at": "2026-08-27T12:00:00+02:00"
+  },
+  {
+    "iid": 39,
+    "project": "handback/core/handback-core",
+    "title": "docs(CAR-98): document ignore_glare and the release order",
+    "description": "## Summary\n- README: ignore_glare default and what it drops\n- AGENTS.md: landing order core, SDKs, wrappers\n\n## Test plan\n- docs only",
+    "source_branch": "docs/CAR-98-release-order",
+    "target_branch": "main",
+    "state": "merged",
+    "draft": false,
+    "author": "roy",
+    "assignees": [
+      "roy"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-10-21T15:00:00+02:00",
+    "updated_at": "2026-10-23T09:12:00+02:00"
+  },
+  {
+    "iid": 41,
+    "project": "handback/car/sdks/car-sdk-ios",
+    "title": "fix(CAR-137): clamp sensitivity to 0..1",
+    "description": "## Summary\n- clamp CompareConfig.sensitivity in WalkaroundSession.__init__\n- log a warning when clamping happened\n\n## Test plan\n- new test: sensitivity 1.4 behaves like 1.0\n- existing suite green\n\nTicket: CAR-137",
+    "source_branch": "fix/CAR-137-clamp-sensitivity",
+    "target_branch": "main",
+    "state": "opened",
+    "draft": false,
+    "author": "sam",
+    "assignees": [
+      "sam"
+    ],
+    "reviewers": [
+      "dave"
+    ],
+    "created_at": "2026-10-29T17:40:00+02:00",
+    "updated_at": "2026-10-29T17:45:00+02:00"
+  }
+]

@@ -1,0 +1,1518 @@
+---
+title: "git clone your team"
+subtitle: "the agents meta repo pattern"
+author: "Bernd Kampl, AI Coding Graz, December 3, 2026"
+format:
+  revealjs:
+    theme: night
+    css: slides.css
+    embed-resources: true
+    width: 1600
+    height: 900
+    margin: 0.08
+    center: false
+    slide-level: 1
+    transition: fade
+    transition-speed: fast
+    slide-number: c/t
+    hash: true
+    controls: false
+    progress: true
+    history: false
+    code-copy: false
+    code-line-numbers: false
+    footer: "github.com/Seylox/agents-meta-repo-starter"
+    title-slide-attributes:
+      data-background-color: "#1a1a2e"
+---
+
+# {.story}
+
+::: {.emo}
+👋
+:::
+
+::: {.statement}
+Bernd Kampl
+
+Software engineering since *2013*.
+:::
+
+# {.story}
+
+::: {.emo}
+👥
+:::
+
+::: {.statement}
+I lead the Platform Team at *Anyline*.
+:::
+
+# {.story}
+
+::: {.emo}
+🎤
+:::
+
+::: {.statement}
+I start my meetings with *a joke*.
+:::
+
+::: {.fragment .muted}
+Here's one:
+:::
+
+# {.story}
+
+::: {.emo}
+🍺
+:::
+
+::: {.statement}
+An agent walks into a bar.
+:::
+
+::: {.fragment .statement}
+Bartender: "The usual?"
+:::
+
+::: {.fragment .statement}
+Agent: *"Have we met?"*
+:::
+
+# {.story}
+
+::: {.emo}
+😂
+:::
+
+::: {.muted}
+Why a joke?
+:::
+
+::: {.fragment .statement}
+Because you *can't laugh and be afraid* at the same time.
+:::
+
+# {.story}
+
+::: {.emo}
+📸
+:::
+
+::: {.statement}
+Anyline mission: *digitize* the analog world.
+:::
+
+::: {.muted}
+With an SDK that our customers embed in their own apps.
+:::
+
+# {.story}
+
+::: {.emo}
+📲
+:::
+
+::: {.statement}
+Our SDK's end users point phones at things.
+:::
+
+::: {.fragment .statement}
+*We make the phone understand what it sees.*
+:::
+
+# {.story}
+
+::: {.emo}
+👨‍🔧
+:::
+
+::: {.statement}
+Example: Your car is at the tire shop.
+:::
+
+::: {.fragment .statement}
+*There are a few things to digitize:*
+:::
+
+# {.story}
+
+::: {.exhibit}
+::: {.plate}
+G 2026 AI
+:::
+:::
+
+::: {.statement}
+*This needs reading.*
+:::
+
+::: {.muted}
+License Plates, Vehicle & Tire Identification Numbers, ...
+:::
+
+# {.story}
+
+::: {.exhibit}
+<svg viewBox="0 0 520 170" width="520" height="170" role="img" aria-label="Cross-section of a tire tread with one groove marked with a question mark"><path d="M20,45 H110 V115 H150 V45 H250 V115 H290 V45 H390 V115 H430 V45 H500 V155 H20 Z" style="fill:var(--bg-alt);stroke:var(--fg);stroke-width:3"/><path d="M270,49 V111 M260,49 H280 M260,111 H280" style="stroke:var(--accent);stroke-width:4;fill:none"/><text x="270" y="30" text-anchor="middle" style="fill:var(--accent);font-size:30px;font-family:Menlo,monospace">? mm</text></svg>
+:::
+
+::: {.statement}
+*This needs measuring.*
+:::
+
+::: {.muted}
+Tire Tread Depth, "how worn is the tire?"
+:::
+
+# {.story}
+
+::: {.emo}
+📦
+:::
+
+::: {.statement}
+My team owns *the platforms the company sells*.
+:::
+
+::: {.muted}
+Android, iOS, cross-platform. For reading (OCR) and for measuring.
+:::
+
+# {.story .no-team}
+
+{{< include _sdk-picture.md >}}
+
+::: {.statement}
+*Ten* SDKs.
+:::
+
+# {.story}
+
+{{< include _sdk-picture.md >}}
+
+::: {.statement}
+Ten SDKs. *Five engineers.*
+:::
+
+# {.story}
+
+{{< include _sdk-picture.md >}}
+
+::: {.statement}
+Ten SDKs. *Five engineers.* (Code base > people)
+:::
+
+# {.story}
+
+::: {.emo}
+🗂️
+:::
+
+::: {.statement}
+Our code base: *many repos.*
+:::
+
+# {.story}
+
+::: {.emo}
+🧠
+:::
+
+::: {.statement}
+A lot of what you need to know *is not in the repos*.
+:::
+
+# {.story}
+
+::: {.emo}
+🛤️
+:::
+
+::: {.statement}
+How I got into *coding with AI*.
+:::
+
+::: {.muted}
+A short detour.
+:::
+
+# {.story}
+
+::: {.emo}
+🤨
+:::
+
+::: {.statement}
+ChatGPT (GPT 3.5) came out.
+:::
+
+::: {.muted}
+November 2022.
+:::
+
+::: {.fragment .statement}
+I was *very skeptical*.
+:::
+
+# {.story}
+
+::: {.emo}
+🤯
+:::
+
+::: {.statement}
+Three years later: Claude Opus 4.5.
+:::
+
+::: {.muted}
+November 2025.
+:::
+
+::: {.fragment .statement}
+*Oh wow, it's not trash anymore!*
+:::
+
+# {.story}
+
+::: {.emo}
+🔁
+:::
+
+::: {.statement}
+Agents got useful - and incredibly *frustrating*.
+:::
+
+::: {.fragment .statement}
+Every day I corrected the same things.
+:::
+
+# {.story}
+
+::: {.emo}
+🪢
+:::
+
+::: {.statement}
+Knowledge that is *not in the repos*.
+:::
+
+::: {.fragment .statement}
+And a colleague who *forgets every night*.
+:::
+
+::: {.fragment .muted}
+AI = Amnesiac Intern?
+:::
+
+# {.story}
+
+::: {.emo}
+🧭
+:::
+
+::: {.statement}
+What's ahead of us:
+:::
+
+```{=html}
+<div class="recap">
+<span>📖</span><div>a story</div>
+<span>🎬</span><div>a demo</div>
+<span>📊</span><div>some numbers</div>
+<span>🙋</span><div>and ...questions? 😱</div>
+</div>
+```
+
+# {.story}
+
+::: {.emo}
+🤖 🤖
+:::
+
+::: {.statement}
+To explain, meet two agents.
+:::
+
+::: {.fragment .muted}
+What follows is probably a poor analogy.
+:::
+
+# {.story}
+
+::: {.emo}
+🧬
+:::
+
+::: {.statement}
+Same model. *Same task.*
+:::
+
+# {.story}
+
+::: {.emo}
+🚪
+:::
+
+::: {.statement}
+Each agent wakes up in a room (*a repo*) of a building (*the code base*).
+:::
+
+# {.story}
+
+::: {.emo}
+🫥
+:::
+
+::: {.statement}
+It has no memory of yesterday.
+:::
+
+# {.story}
+
+::: {.emo}
+📝
+:::
+
+::: {.statement}
+On the table: a note with *a task*.
+:::
+
+# {.story}
+
+::: {.emo}
+1️⃣
+:::
+
+::: {.statement}
+Room one.
+:::
+
+# {.story}
+
+::: {.emo}
+🗣️
+:::
+
+::: {.statement}
+Every morning, the human explains *the same things* again.
+:::
+
+::: {.muted}
+Where the repos are. How we commit. What not to touch.
+:::
+
+# {.story}
+
+::: {.emo}
+🔨
+:::
+
+::: {.statement}
+It does the task. *It is good at this.*
+:::
+
+# {.story}
+
+::: {.emo}
+🧱
+:::
+
+::: {.statement}
+It does not know what is *behind the walls* of that room.
+:::
+
+# {.story}
+
+::: {.emo}
+👀
+:::
+
+::: {.statement}
+The human needs to *watch every step*.
+:::
+
+# {.story}
+
+::: {.emo}
+🪛
+:::
+
+::: {.statement}
+It needs a tool. It builds one from *what is lying around*.
+:::
+
+# {.story}
+
+::: {.emo}
+🤦
+:::
+
+::: {.statement}
+Tomorrow it will build that tool *again*.
+:::
+
+# {.story}
+
+::: {.emo}
+🤷
+:::
+
+::: {.statement}
+It does not know it could *do much more* than code changes.
+:::
+
+# {.story}
+
+::: {.emo}
+🌙
+:::
+
+::: {.statement}
+Lights out. Everything is forgotten.
+:::
+
+# {.story}
+
+::: {.emo}
+🏘️
+:::
+
+::: {.statement}
+And there are *five rooms* like this. One for each of us.
+:::
+
+::: {.muted}
+Tired of explaining, each of us wrote their own cheat sheet.
+:::
+
+::: {.fragment .statement}
+Five *different* cheat sheets.
+:::
+
+# {.story}
+
+::: {.emo}
+2️⃣
+:::
+
+::: {.statement}
+Room two.
+:::
+
+# {.story}
+
+::: {.emo}
+📘
+:::
+
+::: {.statement}
+On the table, next to the task note: *a binder*.
+:::
+
+::: {.muted}
+The same binder in every room.
+:::
+
+# {.story}
+
+::: {.emo}
+🔖
+:::
+
+::: {.statement}
+Page one says *how to use it*.
+:::
+
+::: {.muted}
+Find your task. Open that tab. Leave the rest closed.
+:::
+
+# {.story}
+
+::: {.emo}
+🚦
+:::
+
+::: {.statement}
+A tab with the *house rules*.
+:::
+
+::: {.muted}
+How we commit. What not to touch. When to act, when to ask.
+:::
+
+# {.story}
+
+::: {.emo}
+🗺️
+:::
+
+::: {.statement}
+A tab with *a map* of the building.
+:::
+
+::: {.muted}
+The note names a ticket. The map shows which rooms (*repos*) are relevant.
+:::
+
+# {.story}
+
+::: {.emo}
+📋
+:::
+
+::: {.statement}
+And a tab with *recipes* (*workflows*).
+:::
+
+::: {.muted}
+Say the phrase, get the same procedure.
+:::
+
+# {.story}
+
+::: {.emo}
+📓
+:::
+
+::: {.statement}
+At the back: *a notebook*, and a pen.
+:::
+
+::: {.muted}
+What was done on this task, and what comes next.
+:::
+
+# {.story}
+
+::: {.emo}
+🧰
+:::
+
+::: {.statement}
+There's also *a toolbox*. Labelled.
+:::
+
+::: {.muted}
+Built once. Fixed once, for everyone.
+:::
+
+# {.story}
+
+::: {.emo}
+🚧
+:::
+
+::: {.statement}
+Some things it just does. For others it *asks first*.
+:::
+
+::: {.muted}
+The house rules say which.
+:::
+
+# {.story}
+
+::: {.emo}
+🧗
+:::
+
+::: {.statement}
+So the note can ask for *much more*.
+:::
+
+# {.story}
+
+::: {.emo}
+☕
+:::
+
+::: {.statement}
+And the human can *leave the room*.
+:::
+
+# {.story}
+
+::: {.emo}
+📄
+:::
+
+::: {.statement}
+What matters beyond this task becomes *a printed page*. As a merge request.
+:::
+
+::: {.muted}
+Tomorrow it is in every binder.
+:::
+
+# {.story}
+
+::: {.emo}
+✍️
+:::
+
+::: {.statement}
+Before the lights go out, the agent *writes in the notebook*.
+:::
+
+# {.story}
+
+::: {.emo}
+🌅
+:::
+
+::: {.statement}
+Morning. No memory. *It opens the binder.*
+:::
+
+# {.story}
+
+::: {.emo}
+🤖
+:::
+
+::: {.statement}
+Same agent.
+:::
+
+::: {.fragment .statement}
+*The difference is what's in the room.*
+:::
+
+# {.story}
+
+::: {.emo}
+🏗️
+:::
+
+::: {.statement}
+We built that binder in git: *the agents meta repo*.
+:::
+
+::: {.muted}
+All our agents now get the same house rules, map, recipes, notebook, toolbox.
+:::
+
+# {.story}
+
+::: {.emo}
+🎭
+:::
+
+::: {.statement}
+I cannot show you our code.
+:::
+
+::: {.fragment .statement}
+*So I made up a company* and put it on GitHub.
+:::
+
+# {.story}
+
+::: {.emo}
+📷
+:::
+
+::: {.statement}
+*Handback Inc.* sells an SDK to compare two phone scans of the same thing.
+:::
+
+::: {.muted}
+Taken before and after rental. It tells you what changed.
+:::
+
+# {.story}
+
+::: {.emo}
+🚙
+:::
+
+::: {.statement}
+Product one: Handback *Car SDK*.
+:::
+
+::: {.muted}
+Scan a rental car at pickup, scan again at return.
+:::
+
+# {.story}
+
+::: {.emo}
+🏠
+:::
+
+::: {.statement}
+Product two: Handback *Home SDK*.
+:::
+
+::: {.muted}
+Scan a flat at move-in, scan again at move-out.
+:::
+
+# {.story}
+
+```{=html}
+<div class="stack">
+<div class="hd" style="grid-column: 2 / span 2; grid-row: 1">Car</div>
+<div class="hd" style="grid-column: 5; grid-row: 1">Home</div>
+<div class="lbl" style="grid-row: 2">wrappers</div>
+<div class="box " style="grid-column: 2; grid-row: 2">car-wrapper-flutter</div>
+<div class="box " style="grid-column: 3; grid-row: 2">car-wrapper-reactnative</div>
+<div class="box " style="grid-column: 5; grid-row: 2">home-wrapper-flutter</div>
+<div class="lbl" style="grid-row: 3">SDKs</div>
+<div class="box " style="grid-column: 2; grid-row: 3">car-sdk-android</div>
+<div class="box " style="grid-column: 3; grid-row: 3">car-sdk-ios</div>
+<div class="box " style="grid-column: 5; grid-row: 3">home-sdk</div>
+<div class="lbl" style="grid-row: 4">core</div>
+<div class="box core" style="grid-column: 2 / span 4; grid-row: 4">handback-core</div>
+</div>
+```
+
+::: {.statement}
+*Seven product repos*, to demonstrate.
+:::
+
+# {.story}
+
+::: {.emo}
+⛓️
+:::
+
+::: {.statement}
+A chain of dependencies sets *the update order*.
+:::
+
+::: {.muted}
+core → SDKs → wrappers
+:::
+
+# {.story}
+
+```{=html}
+<div class="roommap">
+<div class="what"><span>🔖</span>Page one</div><div class="where">AGENTS.md &nbsp; workspace.local.yml</div>
+<div class="what"><span>🚦</span>The house rules</div><div class="where">templates/org-rules.md &nbsp; templates/patterns/</div>
+<div class="what"><span>🗺️</span>The map</div><div class="where">workspace.yml &nbsp; domains/car/repos.yaml</div>
+<div class="what"><span>📋</span>The recipes</div><div class="where">workflows/ &nbsp; domains/car/workflows/</div>
+<div class="what"><span>📓</span>The notebook</div><div class="where">domains/car/active-work/ &nbsp; domains/car/archive/</div>
+<div class="what"><span>🧰</span>The toolbox</div><div class="where">scripts/jira &nbsp; scripts/gitlab &nbsp; scripts/slack</div>
+</div>
+```
+
+::: {.statement}
+The repo on GitHub is *the binder*.
+:::
+
+::: {.muted}
+The toolbox is mocked (Jira/GitLab/Slack).
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">set up our workspace, clone nothing yet.</div>
+<div class="said fragment" data-fragment-index="0">The workspace is set up as the Platform team, with nothing cloned.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">generated: AGENTS.md is page one</span><b>AGENTS.md  CLAUDE.md  workspace.local.yml</b>
+
+<b>@workspace.local.yml</b>            this machine
+<b>@.../AGENTS.md</b>                  how to use the binder
+<b>@.../templates/org-rules.md</b>     the house rules
+<b>@.../teams/platform/...</b>         the team
+
+548 lines. No product loaded yet.</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+🔖 Page one. *Four lines that point into the binder.*
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">what's waiting for us in jira?</div>
+<div class="said fragment" data-fragment-index="0"><b>Needs you:</b> <span class="nb">CAR-140</span>, the timeout epic. <span class="nb">CAR-137</span>, a review.<br><b>FYI:</b> <span class="nb">HOME-31</span>. <span class="nb">SUP-77</span>, the customer case behind <span class="nb">CAR-140</span>.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">what it used</span><i>AGENTS.md</i>                        page one
+<i>workflows/jira-inbox.md</i>          the recipe
+<b>scripts/slack/read-channel.sh</b>    the bot feed
+<b>scripts/jira/read-ticket.sh</b>      each ticket, in full
+<b>scripts/jira/search.sh</b>           nothing missed</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+📋 A recipe. And the 🧰 toolbox behind it.
+:::
+
+# {.story}
+
+::: {.emo}
+🔑
+:::
+
+::: {.statement}
+CAR-140. A car rental company, *forty locations*.
+:::
+
+::: {.muted}
+At every return, staff walk around the car with a phone.
+:::
+
+# {.story}
+
+::: {.emo}
+🐢
+:::
+
+::: {.statement}
+On their older phones, the comparison takes *nine seconds*. The SDK gives up after *eight*.
+:::
+
+::: {.muted}
+The note: one customer wants 15 seconds instead of 8.
+:::
+
+::: {.fragment .statement}
+One line of code. *Five repos, in a fixed order.*
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">clone what we need for CAR-140.</div>
+<div class="said fragment" data-fragment-index="0">I cloned the Car stack: the shared core plus all four Car repos. Before the clone, none of this was in my context.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">new in the workspace folder</span><b>core/handback-core/</b>
+<b>car/sdks/car-sdk-android/</b>
+<b>car/sdks/car-sdk-ios/</b>
+<b>car/wrappers/car-wrapper-flutter/</b>
+<b>car/wrappers/car-wrapper-reactnative/</b>
+
+<b>+ @.../domains/car/...</b>   page one gains the Car tab
+no home/                    the Home tab stays out
+loaded context: 548 lines before, 1,105 now</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+🔖 Only the tab *this task needs*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="when">new session. no memory.</div>
+<div class="ask">let's work on CAR-140.</div>
+<div class="said fragment" data-fragment-index="0">I've read <span class="nb">CAR-140</span>, its five sub-tickets, the tracker and the plan.</div>
+<div class="said ghost">I also checked the plan against the repos as they are today, and nothing has moved since it was written.</div>
+<div class="said ghost">Category: "no by default", because it changes the shared core schema. You own it; I can draft the change for you to review. Should I go ahead with the <span class="nb">CAR-141</span> change in the worktree?</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">what it read first</span><b>CAR-140</b>
+  <i>workspace.yml</i>            CAR is the Car domain
+  <i>domains/car/AGENTS.md</i>    the Car tab, and its repos
+
+then the ticket, the notebook, the repo itself</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+🗺️ The ticket key *knows where to go*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="when">new session. no memory.</div>
+<div class="ask quiet">let's work on CAR-140.</div>
+<div class="said prev">I've read <span class="nb">CAR-140</span>, its five sub-tickets, the tracker and the plan.</div>
+<div class="said">I also checked the plan against the repos as they are today, and nothing has moved since it was written.</div>
+<div class="said ghost">Category: "no by default", because it changes the shared core schema. You own it; I can draft the change for you to review. Should I go ahead with the <span class="nb">CAR-141</span> change in the worktree?</div>
+</div>
+<div class="disk"><span class="t">domains/car/active-work/CAR-140.md (shortened)</span>Status: Planned, not started
+
+1  <i>CAR-141</i>  handback-core      To Do
+2  <i>CAR-142</i>  car-sdk-android    blocked
+2  <i>CAR-143</i>  car-sdk-ios        blocked
+3  <i>CAR-144</i>  flutter wrapper    blocked
+3  <i>CAR-145</i>  react native       blocked
+
+<b>Next: verify plan.md, then CAR-141.</b></div>
+</div>
+```
+
+::: {.statement}
+📓 The notebook: *where we stopped*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="when">new session. no memory.</div>
+<div class="ask quiet">let's work on CAR-140.</div>
+<div class="said prev">I've read <span class="nb">CAR-140</span>, its five sub-tickets, the tracker and the plan.</div>
+<div class="said prev">I also checked the plan against the repos as they are today, and nothing has moved since it was written.</div>
+<div class="said">Category: "no by default", because it changes the shared core schema. You own it; I can draft the change for you to review. Should I go ahead with the <span class="nb">CAR-141</span> change in the worktree?</div>
+</div>
+<div class="disk"><span class="t">autonomy boundaries: how far it may go alone</span><i>Yes if green</i>    it goes ahead, if the tests pass
+<i>Ask first</i>       it plans, I approve
+<b>No by default</b>   I own it. It may only draft.
+
+<b>CAR-141</b> changes the shared core.
+For Car, that is "no by default".
+Nothing on disk has changed yet.</div>
+</div>
+```
+
+::: {.statement}
+🚧 This it does not just do. *It asks.*
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">yes, go ahead with CAR-141. create a HOME ticket to move to 1.5.0</div>
+<div class="said fragment" data-fragment-index="0">Commit: c49a0f3 feat(<span class="nb">CAR-141</span>): add compare_timeout_ms to CompareConfig, signed and verified. It has no co-author line, because the org rules forbid AI attribution.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">what changed</span><b>.worktrees/handback-core/</b>
+<b>  feature-CAR-141-compare-timeout/</b>
+
+<b>c49a0f3</b> feat(CAR-141): add compare_timeout_ms
+<b>tests</b>   all 6 pass
+<b>HOME-32</b> created: adopt core schema 1.5.0 in home-sdk</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+🚦 Signed, with the ticket key. *Unasked.*
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">ok. what about HOME-31 now?</div>
+<div class="said fragment" data-fragment-index="0">I have to stop here before any <span class="nb">HOME-31</span> work. The Home domain isn't active in this workspace: there's no home/ folder, so none of the Home repos are cloned.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">the workspace folder: nothing changed</span>no home/ in this workspace
+the Home tab was never opened
+
+it offers two ways on:
+<b>1</b>  clone Home, sync, start a new session
+<b>2</b>  read the Home tab for this one task</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+🔖 A closed tab *stays closed*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">any learnings from this session we should record?</div>
+<div class="said fragment" data-fragment-index="0">Yes. Six things came out of this session that the next one would otherwise rediscover.</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">core/handback-core/AGENTS.md: a new gotcha (shortened)</span><b>+ Testing a core change made in a worktree:</b>
+<b>+   the SDK tests always load the core from</b>
+<b>+   core/handback-core, never from a worktree.</b>
+<b>+   An SDK suite run the normal way proves</b>
+<b>+   nothing about the worktree core.</b>
+
+<b>!42</b> draft merge request. Mine to merge.
+5 more learnings went into the binder itself.</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+📄 A learning becomes *a printed page*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="ask">i'm closing this session now.</div>
+<div class="said fragment" data-fragment-index="0">Closing state for the next session: [...]</div>
+</div>
+<div class="disk fragment" data-fragment-index="0"><span class="t">domains/car/active-work/CAR-140.md (shortened)</span><s>- Status: Planned, not started</s>
+<b>+ Status: In progress</b>
+<b>+ ### 2026-11-28, session 2</b>
+<b>+ - Checked plan.md against the repos.</b>
+<b>+ - CAR-141 implemented in worktree, c49a0f3.</b>
+<b>+ - Draft MR !40 opened, pipeline green.</b>
+<b>+ - Home adopts 1.5.0 now (see Decisions).</b>
+<b>+ - Gotcha: the SDK tests never load the core</b>
+<b>+   from a worktree. Green proves nothing.</b></div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+✍️ Lights out. It *writes in the notebook*.
+:::
+
+# {.story .scene}
+
+```{=html}
+<div class="demo cc">
+<div>
+<div class="when">later. CAR-142 to CAR-144 are landed, by a script.</div>
+<div class="ask">autonomously work on CAR-145.</div>
+<div class="said fragment" data-fragment-index="0">Do you confirm the unattended run for <span class="nb">CAR-145</span>? Only a plain yes starts it.</div>
+<div class="ask fragment" data-fragment-index="1">yes, go.</div>
+<div class="said fragment" data-fragment-index="1">I finished the unattended run on <span class="nb">CAR-145</span> and stopped. MR !25 is open as a draft with a green pipeline, and I did not merge.</div>
+</div>
+<div class="disk fragment" data-fragment-index="1"><span class="t">its run report: 17:24:10 to 17:25:07</span><b>worktree</b>   feature-CAR-145-compare-timeout/
+<b>change</b>     3 files, +14 / -3
+<b>tests</b>      7 of 7 pass
+<b>947d18b</b>    feat(CAR-145): expose compareTimeoutMs
+<b>!25</b>        draft MR, pipeline 74042 green
+<b>CAR-145</b>    now In Review
+
+about 1 minute of the 30-minute budget</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=1}
+☕ And the human can *leave the room*.
+:::
+
+# {.story}
+
+```{=html}
+<div class="recap">
+<span>🔖</span><div>It loaded only what the task needed.</div>
+<span>🗺️</span><div>It found the repos from the ticket key.</div>
+<span>📓</span><div>It picked up where the last session stopped.</div>
+<span>🚦</span><div>It followed rules nobody repeated.</div>
+<span>🚧</span><div>It asked before touching the core. It refused to merge.</div>
+<span>📄</span><div>It turned a lesson into a page for everyone.</div>
+<span>☕</span><div>It finished a ticket while I was away.</div>
+</div>
+```
+
+::: {.statement}
+Nobody explained any of it.
+:::
+
+::: {.fragment .statement}
+*Every call that mattered was mine.*
+:::
+
+# {.story}
+
+::: {.emo}
+👏
+:::
+
+::: {.statement}
+Nice demo.
+:::
+
+::: {.statement}
+...
+:::
+
+# {.story}
+
+::: {.emo}
+🧐
+:::
+
+::: {.statement}
+Nice demo.
+:::
+
+::: {.statement}
+*Does it actually help?*
+:::
+
+# {.story}
+
+::: {.emo}
+🚶
+:::
+
+::: {.statement}
+I asked an AI to measure what AI did for my team.
+:::
+
+::: {.fragment .statement}
+*And went for a walk.*
+:::
+
+# {.story}
+
+```{=html}
+<div class="span2">
+<div class="q">Jul&ndash;Sep 2025</div><div class="q">Oct&ndash;Dec 2025</div><div class="q">Jan&ndash;Mar 2026</div><div class="q">Apr&ndash;Jun 2026</div><div class="q">Jul&ndash;Sep 2026</div>
+<div class="seg"><b>6 months</b><span>AI assistant</span></div>
+<div class="seg now fragment"><b>9 months</b><span>agents + the meta repo</span></div>
+</div>
+```
+
+# {.story}
+
+```{=html}
+<div class="figs">
+<div class="fig"><div class="vbars"><div class="vb"><i style="height:135px"></i><em>before</em></div><div class="vb now"><i style="height:189px"></i><em>agents + repo</em></div></div>
+<div class="num"><b>+40%</b><span>finished tickets, per engineer</span></div></div>
+<div class="fig fragment" data-fragment-index="0"><div class="vbars"><div class="vb"><i style="height:135px"></i><em>before</em></div><div class="vb now"><i style="height:230px"></i><em>agents + repo</em></div></div>
+<div class="num"><b>+70%</b><span>merge requests, per engineer</span></div></div>
+</div>
+```
+
+::: {.fragment .muted fragment-index=1}
+⚠️ Engineering Metrics: Handle with care
+:::
+
+# {.story}
+
+::: {.emo}
+🚢
+:::
+
+::: {.statement}
+And our customers noticed…
+:::
+
+::: {.fragment .statement fragment-index=0}
+*nothing.*
+:::
+
+::: {.fragment .muted fragment-index=0}
+Same releases. Same quality. On purpose.
+:::
+
+# {.story}
+
+::: {.emo}
+💰
+:::
+
+::: {.statement}
+So where did the extra work go?
+:::
+
+::: {.fragment .statement fragment-index=0}
+Into our *someday list*.
+:::
+
+```{=html}
+<div class="split fragment" data-fragment-index="0">
+<div class="lbl">before</div><div class="row" style="width:71.4%"><span class="a" style="width:62%">features and fixes</span><span class="b" style="width:38%">someday list: under 40%</span></div>
+<div class="lbl">agents + repo</div><div class="row"><span class="a" style="width:48%">features and fixes</span><span class="b" style="width:52%">someday list: over half</span></div>
+</div>
+```
+
+# {.story}
+
+```{=html}
+<div class="recap">
+<span>✅</span><div>Ten SDKs, made consistent.</div>
+<span>✅</span><div>More test safety.</div>
+<span>✅</span><div>Better CI, shared by every repo.</div>
+<span>✅</span><div>Security scanning on every repo.</div>
+</div>
+```
+
+::: {.statement}
+Our *someday* list. Done.
+:::
+
+# {.story}
+
+::: {.emo}
+🗓️
+:::
+
+::: {.statement}
+Tuesday: one of us learns it.
+:::
+
+::: {.statement}
+Wednesday: *every agent knows it*.
+:::
+
+::: {.fragment .statement}
+Our newest colleague: *onboarded by their agent*.
+:::
+
+# {.story}
+
+::: {.emo}
+💡
+:::
+
+::: {.statement}
+So, does it help?
+:::
+
+::: {.fragment .statement fragment-index=0}
+*Yes.*
+:::
+
+::: {.fragment .muted fragment-index=0}
+If the agent knows where it is.
+:::
+
+# {.story}
+
+::: {.emo}
+🔧
+:::
+
+::: {.statement}
+What's the cost?
+:::
+
+::: {.fragment .statement fragment-index=1}
+*Maintenance.* By the team, or by one of you.
+:::
+
+::: {.fragment .muted fragment-index=1}
+Outdated context is worse than none. It misleads, at agent speed.
+:::
+
+# {.story}
+
+::: {.emo}
+✋
+:::
+
+::: {.statement}
+Should you build one?
+:::
+
+::: {.muted}
+Hands up: who works in a team, with agents?
+:::
+
+# {.story}
+
+```{=html}
+<div class="recap big">
+<span>🗂️</span><div>A team, many repos &rarr; <em>a meta repo.</em></div>
+<span>📁</span><div>One repo &rarr; <em>a folder in that repo.</em></div>
+</div>
+```
+
+::: {.muted}
+Put it where your humans and agents already work together.
+:::
+
+# {.story}
+
+::: {.emo}
+😇
+:::
+
+::: {.statement}
+Are we the chosen ones (to discover this)?
+:::
+
+```{=html}
+<div class="recap fragment" data-fragment-index="0">
+<span>🗂️</span><div>Sahaj Software: one repo above all the others.</div>
+<span>📜</span><div>Bernhard Woditschka: Agents forget. Repos remember.</div>
+<span>🛠️</span><div>Daniel Griesser: Ultimate (adaptable coding agent).</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+*No.* Different shapes, similar ideas.
+:::
+
+# {.story}
+
+::: {.emo}
+🔮
+:::
+
+::: {.statement}
+Won't the tools do this soon?
+:::
+
+::: {.muted}
+In March I predicted they would.
+:::
+
+::: {.fragment .statement}
+*Wrong so far.*
+:::
+
+# {.story}
+
+::: {.emo}
+🌱
+:::
+
+::: {.statement}
+And if a tool ships team memory tomorrow?
+:::
+
+::: {.fragment .statement}
+Somebody still *decides what goes in*.
+:::
+
+# {.story}
+
+::: {.emo}
+🤝
+:::
+
+::: {.statement}
+I am not selling you a repo. (*It's worse.* 😉)
+:::
+
+::: {.fragment .statement fragment-index=0}
+*I am selling you habits.*
+:::
+
+::: {.fragment .muted fragment-index=0}
+Good ones anyway. That they help with agents is a happy coincidence.
+:::
+
+# {.story}
+
+```{=html}
+<div class="recap">
+<span>✍️</span><div>Write it down, the moment you find it out. (commit early)</div>
+<span>📍</span><div>One place per piece of knowledge. (DRY: Don't Repeat Yourself)</div>
+<span>🕵️</span><div>Every change traceable. (git blame)</div>
+<span>🎒</span><div>Load only what is needed. (lazy loading)</div>
+<span>🧹</span><div>Maintain. And throw away. (garbage collection)</div>
+</div>
+```
+
+::: {.statement}
+Treat context *like code*.
+:::
+
+# {.story}
+
+::: {.emo}
+🐣
+:::
+
+::: {.statement}
+How do I start?
+:::
+
+```{=html}
+<div class="recap fragment" data-fragment-index="0">
+<span>🗺️</span><div>A map of your repos.</div>
+<span>🚦</span><div>The one rule you keep repeating.</div>
+<span>📓</span><div>A notebook for the task you are on.</div>
+</div>
+```
+
+::: {.fragment .statement fragment-index=0}
+Start small: *three files.*
+:::
+
+# {.story}
+
+::: {.emo}
+📘 📘
+:::
+
+::: {.statement}
+Can I just copy yours?
+:::
+
+::: {.fragment .statement}
+The repo, *yes*.
+:::
+
+::: {.fragment .statement}
+My team, *no*.
+:::
+
+# {.story}
+
+::: {.statement}
+Curious? *Try this:*
+:::
+
+```{=html}
+<div class="term">
+<div class="cmd">Clone github.com/Seylox/agents-meta-repo-starter here, then read its README and set up this workspace.</div>
+</div>
+```
+
+# {.story}
+
+::: {.emo}
+🥁
+:::
+
+::: {.statement}
+I usually don't end meetings on a joke, but I believe *this time we can*.
+:::
+
+# {.story}
+
+::: {.emo}
+🍺
+:::
+
+::: {.statement}
+An agent walks into a bar.
+:::
+
+::: {.fragment .statement}
+Bartender: "The usual?"
+:::
+
+::: {.fragment .statement}
+The agent opens the binder.
+:::
+
+::: {.fragment .statement}
+Agent: *"The usual."*
+:::
+
+# {.story}
+
+::: {.emo}
+🤳
+:::
+
+```{=html}
+<div class="fin">
+<div class="refs">
+<div>this talk's repo</div><div>github.com/Seylox/agents-meta-repo-starter</div>
+<div>my blog</div><div>blog.rubbad.uk</div>
+<div>Karun Japhet</div><div>sahaj.ai</div>
+<div>Bernhard Woditschka</div><div>github.com/woditschka/agentic-coding-reference</div>
+<div>Daniel Griesser</div><div>github.com/HazAT/ultimate</div>
+</div>
+<img class="qr" src="logos/qr-repo.svg" alt="QR code for github.com/Seylox/agents-meta-repo-starter">
+</div>
+```
+
+::: {.statement}
+Thank you. *Questions?* 🙇
+:::

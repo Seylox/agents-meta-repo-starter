@@ -1,0 +1,220 @@
+/* Deck styling for talk/slides.qmd. Dark, few colours, big type. */
+
+:root {
+  --bg: #1a1a2e;
+  --bg-alt: #282a36;
+  --fg: #f0f0f0;
+  --muted: #a7a9be;
+  --accent: #ffb86c;
+  --green: #50fa7b;
+  --red: #ff5555;
+  --blue: #8be9fd;
+}
+
+.reveal-viewport, body { background: var(--bg); }
+.reveal { font-family: "Source Sans Pro", Helvetica, Arial, sans-serif; }
+.reveal .slides { text-align: left; }
+.reveal h1, .reveal h2, .reveal h3 { color: var(--fg); text-transform: none; letter-spacing: 0; }
+.reveal h1 { font-size: 1.55em; margin-bottom: 0.5em; }
+.reveal h2 { font-size: 1.6em; margin-bottom: 0.6em; }
+.reveal p, .reveal li { font-size: 0.82em; line-height: 1.35; }
+.reveal li li { font-size: 1em; }
+.reveal blockquote { font-size: 0.85em; margin: 0.4em 0; padding-left: 0.8em; border-left: 4px solid var(--accent); background: none; box-shadow: none; }
+.reveal a { color: var(--blue); }
+.reveal code { color: var(--accent); font-size: 0.9em; }
+.reveal pre { font-size: 0.5em; width: 100%; box-shadow: none; margin: 0.4em 0; }
+.reveal pre code { background: var(--bg-alt); padding: 0.8em 1em; max-height: 520px; }
+.reveal .footer { color: var(--muted); font-size: 0.5em; }
+.reveal .slide-number { color: var(--muted); }
+
+/* Section openers and quotes */
+.reveal .slides section.story { display: flex !important; flex-direction: column; justify-content: center; height: 100%; box-sizing: border-box; }
+.story h1, .story h2 { font-size: 2.2em; max-width: 90%; }
+.reveal .title-slide h1 { font-size: 3em; }
+.reveal .title-slide .subtitle { font-size: 1.2em; color: var(--muted); }
+.reveal .title-slide .author { color: var(--fg); }
+.story p { font-size: 1.3em; color: var(--muted); }
+.statement { font-size: 1.35em; line-height: 1.3; max-width: 92%; }
+.statement em { color: var(--accent); font-style: normal; }
+.muted { color: var(--muted); }
+.small { font-size: 0.75em; }
+.reveal .big, .reveal .story .big { font-size: 1.6em; color: var(--fg); }
+
+/* Demo cue slides */
+.demo-cue { border-left: 6px solid var(--accent); padding-left: 0.8em; }
+.demo-cue .label { color: var(--accent); font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.15em; }
+.prompt { font-family: "Menlo", "SF Mono", monospace; font-size: 1.1em; color: var(--green); }
+
+/* Tables */
+.reveal table { font-size: 0.62em; border-collapse: collapse; white-space: nowrap; }
+.reveal table th, .reveal table td { border-bottom: 1px solid #44475a; padding: 0.35em 0.8em; }
+.reveal table th { color: var(--muted); font-weight: 600; }
+
+/* Two columns: Quarto renders them inline-block; force flex so widths hold. */
+.reveal div.columns { display: flex !important; gap: 0; align-items: flex-start; }
+.reveal div.column { display: block !important; flex: 0 0 auto; box-sizing: border-box; padding: 0 0.6em 0 0; }
+.reveal div.column:last-child { padding: 0 0 0 0.6em; }
+
+/* Colour words */
+.ok { color: var(--green); }
+.stop { color: var(--red); }
+.hl { color: var(--accent); }
+
+/* Level diagram */
+.levels { display: grid; grid-template-columns: 1fr; gap: 0.25em; font-size: 0.72em; margin-bottom: 0.6em; }
+.levels .lvl { background: var(--bg-alt); border-radius: 6px; padding: 0.25em 0.8em; }
+.levels .lvl p { margin: 0; font-size: 1em; }
+.levels .lvl b { color: var(--accent); margin-right: 0.6em; }
+.levels .lvl span { color: var(--muted); }
+
+/* Buckets */
+.buckets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6em; font-size: 0.75em; }
+.reveal .buckets .bucket { background: var(--bg-alt); border-radius: 6px; padding: 0.7em 0.9em; }
+.buckets h3 { font-size: 1.15em; margin: 0 0 0.3em 0; }
+.buckets ul { margin: 0; padding-left: 1em; }
+.buckets li { font-size: 0.95em; line-height: 1.3; }
+
+/* Opening: one big figure, the two exhibits, the four steps */
+.reveal .story .huge, .reveal .huge { font-size: 5em; font-weight: 700; line-height: 1.1; color: var(--fg); }
+.reveal .story .huge p { font-size: 1em; color: var(--fg); margin: 0; }
+.exhibit { height: 210px; display: flex; align-items: center; }
+.plate { display: inline-block; border: 5px solid var(--fg); border-radius: 12px; padding: 0.1em 0.7em; font-family: "Menlo", "SF Mono", monospace; letter-spacing: 0.08em; }
+.reveal .plate p { font-size: 1.9em; margin: 0; }
+.steps .fragment { font-size: 1.5em; line-height: 1.5; }
+.reveal .steps p { font-size: 1em; margin: 0; }
+.steps span { color: var(--muted); font-size: 0.5em; margin-left: 1em; }
+.reveal .story .statement p { color: var(--fg); }
+.reveal .story .plate p { color: var(--fg); }
+
+/* One emoji per slide, above the line */
+.reveal .emo p, .reveal .story .emo p { font-size: 4.2em; line-height: 1.1; margin: 0 0 0.15em 0; color: var(--fg); }
+
+/* Logo grid for the SDK slides: columns are label, 2 native, gap, 4 cross-platform, gap, web */
+.sdkgrid { display: grid; grid-template-columns: 210px 132px 132px 20px repeat(4, 132px) 20px 132px; column-gap: 8px; row-gap: 14px; align-items: start; }
+.sdkgrid .grp { grid-row: 1; font-size: 0.45em; color: var(--muted); text-align: center; line-height: 1.2; padding-bottom: 6px; margin: 0 10px 6px 10px; border-bottom: 2px solid var(--muted); }
+.sdkgrid .rowlabel { grid-column: 1; height: 76px; display: flex; align-items: center; white-space: nowrap; font-size: 0.75em; color: var(--muted); }
+.sdkgrid .logo { text-align: center; }
+.reveal .sdkgrid .logo img { width: 76px; height: 76px; max-width: none; max-height: none; display: block; margin: 0 auto 8px auto; }
+.sdkgrid .logo span { display: block; font-size: 0.45em; color: var(--muted); line-height: 1.2; }
+.sdkgrid .rowlabel.team { height: auto; align-self: center; }
+.sdkgrid .people { font-size: 2.3em; letter-spacing: 0.25em; line-height: 1.2; margin-top: 0.1em; }
+.no-team .sdkgrid .team { visibility: hidden; }
+.reveal .story .sdkgrid + .statement { margin-top: 0.6em; }
+
+/* Demo scenes: the prompt on the left, the disk on the right */
+.demo { display: grid; grid-template-columns: 40% 1fr; column-gap: 40px; align-items: start; min-height: 470px; }
+.reveal .slides section.story.scene { justify-content: flex-start; padding-top: 70px; }
+.demo .ask { font-family: "Menlo", "SF Mono", monospace; font-size: 24px; line-height: 1.5; text-align: left; background: var(--bg-alt); border-left: 6px solid var(--accent); border-radius: 6px; padding: 18px 22px; color: var(--fg); }
+.demo .ask::before { content: "> "; color: var(--accent); }
+.demo .ask.shell::before { content: "$ "; }
+.demo .ask.quiet { opacity: 0.45; }
+.demo .said { margin-top: 22px; font-size: 26px; line-height: 1.45; text-align: left; color: var(--muted); }
+.demo .disk { font-family: "Menlo", "SF Mono", monospace; font-size: 21px; line-height: 1.55; text-align: left; white-space: pre; overflow: hidden; background: var(--bg-alt); border-radius: 6px; padding: 16px 22px 20px 22px; color: var(--muted); }
+.demo .disk .t { display: block; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; color: var(--muted); }
+.demo .disk b { color: var(--accent); font-weight: 600; }
+.demo .disk i { color: var(--fg); font-style: normal; }
+.demo .disk s { text-decoration: line-through; }
+.reveal .story .demo + .statement { margin-top: 0.5em; }
+
+/* The made-up company's repos as a stack: wrappers on SDKs on one shared core */
+.stack { display: grid; grid-template-columns: 170px 1fr 1fr 30px 1fr; gap: 14px 12px; align-items: stretch; }
+.stack .hd { text-align: center; font-size: 0.6em; color: var(--muted); }
+.stack .lbl { grid-column: 1; display: flex; align-items: center; font-size: 0.6em; color: var(--muted); }
+.stack .box { font-family: "Menlo", "SF Mono", monospace; font-size: 22px; text-align: center; background: var(--bg-alt); border-radius: 8px; padding: 18px 8px; color: var(--fg); }
+.stack .box.core { border: 2px solid var(--accent); color: var(--accent); }
+.reveal .story .stack + .statement, .reveal .story .roommap + .statement { margin-top: 0.7em; }
+
+/* The four things in the room, with the files that hold them */
+.roommap { display: grid; grid-template-columns: 360px 1fr; gap: 10px 20px; align-items: stretch; }
+.roommap .what { display: flex; align-items: center; font-size: 0.85em; color: var(--fg); }
+.roommap .what span { font-size: 1.3em; margin-right: 0.5em; }
+.roommap .where { font-family: "Menlo", "SF Mono", monospace; font-size: 22px; background: var(--bg-alt); border-radius: 8px; padding: 13px 20px; color: var(--muted); display: flex; align-items: center; }
+.demo .when { font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; text-align: left; }
+.demo .said b { color: var(--fg); font-weight: 600; }
+.demo .todo { border: 2px dashed var(--muted); border-radius: 6px; font-style: italic; }
+.demo .said.todo { padding: 12px 16px; }
+
+/* A second prompt on the same scene keeps its distance from the answer above it. */
+.reveal .demo .said + .ask { margin-top: 0.7em; }
+
+/* What the binder did, after the demo: one icon and one sentence per row */
+.recap { display: grid; grid-template-columns: 64px 1fr; gap: 10px 16px; align-items: center; text-align: left; font-size: 0.82em; color: var(--fg); }
+.recap span { font-size: 1.15em; text-align: center; }
+.reveal .story .recap + .statement { margin-top: 0.8em; }
+
+/* The references on the last slide: what it is, and where to find it */
+.refs { display: grid; grid-template-columns: 1fr auto; gap: 12px 40px; align-items: baseline; text-align: left; font-size: 0.55em; color: var(--fg); }
+.refs div:nth-child(even) { font-family: "Menlo", "SF Mono", monospace; font-size: 0.85em; color: var(--accent); }
+.reveal .story .refs + .statement { margin-top: 0.9em; }
+.reveal .story .statement + .recap { margin-top: 0.7em; }
+
+/* The demo scenes (class "cc" on the .demo): the conversation as a terminal window, the agent's
+   lines marked the way Claude Code prints them, the evidence in an outlined panel. Remove the
+   class from a scene to get the plain look back. */
+.demo.cc { grid-template-columns: 47% 1fr; column-gap: 36px; min-height: 500px; }
+.demo.cc > div:first-child { background: #14141f; border: 1px solid #3b3d52; border-radius: 12px; padding: 0 0 18px 0; overflow: hidden; text-align: left; }
+.demo.cc > div:first-child::before { content: "agents-meta-repo-workspace"; display: block; font-family: "Menlo", "SF Mono", monospace; font-size: 15px; letter-spacing: 0.04em; color: var(--muted); padding: 10px 16px 10px 84px; margin-bottom: 14px; border-bottom: 1px solid #3b3d52;
+  background: radial-gradient(circle at 20px 50%, #ff5f56 6px, transparent 7px), radial-gradient(circle at 40px 50%, #ffbd2e 6px, transparent 7px), radial-gradient(circle at 60px 50%, #27c93f 6px, transparent 7px), #20202e; }
+.demo.cc .ask { margin: 0 16px; background: none; border: 1px solid #55586f; border-left: 1px solid #55586f; border-radius: 8px; padding: 12px 16px; font-size: 23px; line-height: 1.45; }
+.demo.cc .said { position: relative; margin: 16px 16px 0 16px; font-family: "Menlo", "SF Mono", monospace; font-size: 21px; line-height: 1.5; color: var(--fg); padding-left: 1.7em; }
+.demo.cc .said::before { content: "\23FA"; position: absolute; left: 0.2em; top: 0; color: var(--accent); }
+.demo.cc .disk { border: 1px solid #3b3d52; }
+.demo.cc .disk .t { color: var(--accent); }
+.demo.cc .said.prev { opacity: 0.45; }
+.demo.cc .when { font-family: "Menlo", "SF Mono", monospace; font-size: 16px; letter-spacing: 0.04em; text-transform: none; color: var(--muted); margin: 0 16px 12px 18px; }
+.demo.cc .when:last-child { margin-bottom: 0; }
+/* An answer part that is not shown yet on this slide: invisible, but it keeps its space, so the
+   window has the same height on every slide of a scene that builds up. */
+.demo.cc .said.ghost { visibility: hidden; }
+.demo .nb { white-space: nowrap; }
+
+/* The numbers part: the two periods as one bar, and the two figures side by side */
+.span2 { display: grid; grid-template-columns: repeat(15, 1fr); gap: 14px 12px; text-align: left; }
+.span2 .q { grid-column: span 3; font-family: "Menlo", "SF Mono", monospace; font-size: 20px; color: var(--muted); border-left: 2px solid var(--muted); padding: 2px 0 10px 12px; }
+.span2 .seg { grid-column: span 6; }
+.span2 .seg.now { grid-column: span 9; }
+.span2 .seg { background: var(--bg-alt); border: 2px solid transparent; border-radius: 12px; padding: 30px 34px; }
+.span2 .seg b { display: block; font-size: 64px; font-weight: 600; line-height: 1.15; color: var(--fg); }
+.span2 .seg span { display: block; font-size: 32px; color: var(--muted); margin-top: 6px; }
+.span2 .seg.now { border-color: var(--accent); }
+.span2 .seg.now b { color: var(--accent); }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: left; }
+.figs b { display: block; font-size: 170px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+.figs span { display: block; font-size: 32px; color: var(--muted); margin-top: 4px; }
+.reveal .story .figs + .muted { margin-top: 1em; }
+.figs .fig { display: flex; align-items: flex-end; gap: 34px; }
+.figs .vbars { display: flex; align-items: flex-end; gap: 18px; }
+.figs .vb { display: flex; flex-direction: column; align-items: center; width: 104px; }
+.figs .vb i { display: block; width: 100%; background: #4a4d63; border-radius: 8px 8px 0 0; }
+.figs .vb.now i { background: var(--accent); }
+.figs .vb em { font-style: normal; font-size: 19px; color: var(--muted); margin-top: 10px; white-space: nowrap; }
+
+/* Where the extra work went: two bars of the same length, each split into two shares */
+.split { display: grid; grid-template-columns: 170px 1fr; gap: 14px 18px; align-items: center; text-align: left; margin-top: 0.9em; }
+.split .lbl { font-size: 22px; color: var(--muted); }
+.split .row { display: flex; height: 58px; border-radius: 8px; overflow: hidden; }
+.split .row span { display: flex; align-items: center; box-sizing: border-box; padding: 0 16px; font-size: 22px; white-space: nowrap; }
+.split .a { background: #4a4d63; color: var(--fg); }
+.split .b { background: var(--accent); color: var(--bg); font-weight: 600; }
+
+/* Rows that carry an accent, and a larger variant for a slide with only two rows */
+.recap em { color: var(--accent); font-style: normal; }
+.recap.big { font-size: 1.15em; gap: 22px 20px; grid-template-columns: 84px 1fr; }
+.reveal .story .recap + .muted { margin-top: 1em; }
+.reveal .story .muted + .recap { margin-top: 0.8em; }
+
+/* The close: the title as a command in a terminal window */
+.term { background: #14141f; border: 1px solid #3b3d52; border-radius: 14px; overflow: hidden; text-align: left; padding-bottom: 30px; }
+.term::before { content: "your-workspace"; display: block; font-family: "Menlo", "SF Mono", monospace; font-size: 16px; letter-spacing: 0.04em; color: var(--muted); padding: 12px 18px 12px 90px; margin-bottom: 26px; border-bottom: 1px solid #3b3d52;
+  background: radial-gradient(circle at 22px 50%, #ff5f56 7px, transparent 8px), radial-gradient(circle at 44px 50%, #ffbd2e 7px, transparent 8px), radial-gradient(circle at 66px 50%, #27c93f 7px, transparent 8px), #20202e; }
+.term .cmd { position: relative; font-family: "Menlo", "SF Mono", monospace; font-size: 40px; line-height: 1.4; color: var(--fg); padding: 0 36px 0 84px; }
+.term .cmd::before { content: ">"; position: absolute; left: 36px; top: 0; color: var(--accent); }
+.reveal .story .statement + .term { margin-top: 0.8em; }
+.term .cmd em { color: var(--accent); font-style: normal; }
+.term .cmd.small { font-size: 28px; color: var(--fg); margin-top: 8px; }
+.term .note { font-family: "Menlo", "SF Mono", monospace; font-size: 18px; color: var(--muted); padding: 0 36px; margin-top: 30px; }
+
+/* The last slide: the references next to a QR code for the repo */
+.fin { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: center; }
+.reveal .fin .qr { width: 280px; height: 280px; margin: 0; border-radius: 12px; max-width: none; max-height: none; }
+.reveal .story .fin + .statement { margin-top: 0.9em; }

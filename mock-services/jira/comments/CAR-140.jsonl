@@ -1,0 +1,1 @@
+{"id": "d4e5f601", "created": "2026-10-27T09:30:00+02:00", "author": "ava", "kind": "comment", "internal": false, "body": "Sprint planning: CAR-141 to CAR-145 pulled in. Dave owns the epic. Core first, please; last time the wrapper pin went out before the SDK tag (CAR-98 post-mortem)."}

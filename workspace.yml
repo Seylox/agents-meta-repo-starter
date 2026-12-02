@@ -1,0 +1,79 @@
+level: 1
+role: "Handback workspace router and shared context"
+
+# This repo must be cloned under this folder name. Every workspace-relative
+# path below, and every @-include the bootstrap generates, starts with it.
+meta_repo:
+  dir_name: "agents-meta-repo-starter"
+
+level_0:
+  expected_file: "AGENTS.md"
+  location: "<workspace-root>/AGENTS.md"
+  purpose: "machine-local routing manifest; lists what is cloned and active on this machine"
+
+# Domain routing content lives at routing_path inside this repo. The bootstrap
+# (scripts/init-workspace.sh) marks a domain active when any of its
+# marker_paths exists as a non-empty directory in the workspace. Only active
+# domains' templates/general-section.md are included in the generated Level 0.
+domains:
+  car:
+    routing_path: "agents-meta-repo-starter/domains/car"
+    summary: "Handback Car: vehicle condition at pickup and return, for rental and fleet apps"
+    ticket_prefixes:
+      - "CAR"
+    marker_paths:
+      - "car"
+    keywords:
+      - "vehicle"
+      - "rental"
+      - "fleet"
+      - "walk-around"
+      - "walkaround"
+      - "bumper"
+      - "scratch"
+      - "pickup"
+      - "return inspection"
+      - "car sdk"
+
+  home:
+    routing_path: "agents-meta-repo-starter/domains/home"
+    summary: "Handback Home: property condition at move-in and move-out, for property management apps"
+    ticket_prefixes:
+      - "HOME"
+    # The bare word "home" is not a keyword on purpose: it appears in prompts
+    # about home directories and would misroute. Keys are matched exactly, so
+    # HOME-31 still routes here.
+    marker_paths:
+      - "home"
+    keywords:
+      - "apartment"
+      - "property"
+      - "tenant"
+      - "landlord"
+      - "move-in"
+      - "move-out"
+      - "inventory report"
+      - "deposit dispute"
+      - "home sdk"
+
+# Teams are orthogonal to domains. A team is activated explicitly via the
+# `team:` field in workspace.local.yml, not by filesystem detection.
+# init-workspace.sh prompts for it on `init` and preserves it across `sync`.
+teams:
+  platform:
+    routing_path: "agents-meta-repo-starter/teams/platform"
+    summary: "Platform Team"
+
+# Repos without a domain router. Work in them using their repo-local AGENTS.md
+# directly. The bootstrap checks each path to see whether the repo is cloned.
+unrouted_repos:
+  repos:
+    handback-core:
+      path: "core/handback-core"
+
+# The service desk project. Customer requests arrive here. A SUP key never
+# routes to a domain by itself: read the ticket, then route by the engineering
+# ticket it links or by keywords.
+service_desk:
+  ticket_prefixes:
+    - "SUP"

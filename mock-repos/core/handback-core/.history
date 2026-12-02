@@ -1,0 +1,3 @@
+2026-04-14T09:00:00+02:00|chore: initial import|README.md AGENTS.md .gitignore
+2026-04-21T11:20:00+02:00|feat(CAR-61): compare captures by significant regions|src
+2026-05-06T15:45:00+02:00|test(CAR-66): cover sensitivity and min-region thresholds|tests

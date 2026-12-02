@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "MultiEdit",
+      "Write",
+      "Edit",
+      "Bash(bash agents-meta-repo-starter/scripts/*)",
+      "Bash(agents-meta-repo-starter/scripts/*)",
+      "Bash(bash scripts/*)",
+      "Bash(scripts/*)",
+      "Bash(bash agents-meta-repo-starter/demo/clone.sh *)",
+      "Bash(python3 -m unittest*)",
+      "Bash(python -m unittest*)",
+      "Bash(git *)",
+      "Bash(cd *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(ls)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(sed -n *)",
+      "Bash(yq *)",
+      "Bash(pwd)",
+      "Bash(date*)",
+      "Bash(echo *)",
+      "Bash(mkdir *)",
+      "Bash(diff *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git commit --no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git * --no-verify*)",
+      "Bash(rm -rf *)",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

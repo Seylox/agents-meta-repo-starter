@@ -1,0 +1,3 @@
+2026-05-26T10:00:00+02:00|chore: initial import|README.md AGENTS.md .gitignore
+2026-06-03T13:15:00+02:00|feat(CAR-81): forward app options to both native SDKs|src
+2026-06-09T11:40:00+02:00|test(CAR-84): reject unknown options and check SDK pins|tests

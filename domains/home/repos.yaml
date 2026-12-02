@@ -1,0 +1,52 @@
+# Handback Home repository definitions. Machine-readable; agents and scripts parse it.
+# Paths are workspace-root-relative. `project` is the GitLab project path used by the
+# service scripts under scripts/gitlab/.
+
+product:
+  name: "Handback Home"
+  description: "Property condition at move-in and move-out, for property management apps"
+  architecture: "handback-core -> home-sdk (multiplatform) -> home-wrapper-flutter"
+
+gitlab:
+  base_url: "https://git.handback.example/handback"
+  ssh_base: "git@git.handback.example:handback"
+
+# Shared dependency. Unrouted (see workspace.yml); listed here because the Home SDK pins it.
+core:
+  handback-core:
+    path: "core/handback-core"
+    project: "handback/core/handback-core"
+    gitlab_ssh: "git@git.handback.example:handback/core/handback-core.git"
+    schema_version_in: "src/handback_core/__init__.py"
+    pins: []
+
+sdks:
+  multiplatform:
+    path: "home/home-sdk"
+    project: "handback/home/home-sdk"
+    gitlab_ssh: "git@git.handback.example:handback/home/home-sdk.git"
+    version_in: "src/home_sdk/__init__.py"
+    pins:
+      - repo: handback-core
+        constant: REQUIRED_CORE_SCHEMA
+    test: "python3 -m unittest discover -s tests -t ."
+
+wrappers:
+  flutter:
+    path: "home/home-wrapper-flutter"
+    project: "handback/home/home-wrapper-flutter"
+    gitlab_ssh: "git@git.handback.example:handback/home/home-wrapper-flutter.git"
+    version_in: "src/home_wrapper_flutter/__init__.py"
+    pins:
+      - repo: home-sdk
+        constant: REQUIRED_SDK_VERSION
+    test: "python3 -m unittest discover -s tests -t ."
+
+landing_order:
+  - handback-core
+  - home-sdk
+  - home-wrapper-flutter
+
+tickets:
+  prefix: "HOME"
+  service_desk_prefix: "SUP"

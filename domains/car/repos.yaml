@@ -1,0 +1,77 @@
+# Handback Car repository definitions. Machine-readable; agents and scripts parse it.
+# Paths are workspace-root-relative. `project` is the GitLab project path used by the
+# service scripts under scripts/gitlab/.
+
+product:
+  name: "Handback Car"
+  description: "Vehicle condition at pickup and return, for rental and fleet apps"
+  architecture: "handback-core -> native SDKs (Android, iOS) -> wrappers (Flutter, React Native)"
+
+gitlab:
+  base_url: "https://git.handback.example/handback"
+  ssh_base: "git@git.handback.example:handback"
+
+# Shared dependency. Unrouted (see workspace.yml); listed here because every Car repo pins it.
+core:
+  handback-core:
+    path: "core/handback-core"
+    project: "handback/core/handback-core"
+    gitlab_ssh: "git@git.handback.example:handback/core/handback-core.git"
+    schema_version_in: "src/handback_core/__init__.py"
+    pins: []
+
+native_sdks:
+  android:
+    path: "car/sdks/car-sdk-android"
+    project: "handback/car/sdks/car-sdk-android"
+    gitlab_ssh: "git@git.handback.example:handback/car/sdks/car-sdk-android.git"
+    version_in: "src/car_sdk_android/__init__.py"
+    pins:
+      - repo: handback-core
+        constant: REQUIRED_CORE_SCHEMA
+    test: "python3 -m unittest discover -s tests -t ."
+  ios:
+    path: "car/sdks/car-sdk-ios"
+    project: "handback/car/sdks/car-sdk-ios"
+    gitlab_ssh: "git@git.handback.example:handback/car/sdks/car-sdk-ios.git"
+    version_in: "src/car_sdk_ios/__init__.py"
+    pins:
+      - repo: handback-core
+        constant: REQUIRED_CORE_SCHEMA
+    test: "python3 -m unittest discover -s tests -t ."
+
+wrappers:
+  flutter:
+    path: "car/wrappers/car-wrapper-flutter"
+    project: "handback/car/wrappers/car-wrapper-flutter"
+    gitlab_ssh: "git@git.handback.example:handback/car/wrappers/car-wrapper-flutter.git"
+    version_in: "src/car_wrapper_flutter/__init__.py"
+    pins:
+      - repo: car-sdk-android
+        constant: REQUIRED_SDK_VERSION
+      - repo: car-sdk-ios
+        constant: REQUIRED_SDK_VERSION
+    test: "python3 -m unittest discover -s tests -t ."
+  react_native:
+    path: "car/wrappers/car-wrapper-reactnative"
+    project: "handback/car/wrappers/car-wrapper-reactnative"
+    gitlab_ssh: "git@git.handback.example:handback/car/wrappers/car-wrapper-reactnative.git"
+    version_in: "src/car_wrapper_reactnative/__init__.py"
+    pins:
+      - repo: car-sdk-android
+        constant: REQUIRED_SDK_VERSION
+      - repo: car-sdk-ios
+        constant: REQUIRED_SDK_VERSION
+    test: "python3 -m unittest discover -s tests -t ."
+
+# Landing order for a change that starts in the core. See architecture/dependency-graph.md.
+landing_order:
+  - handback-core
+  - car-sdk-android
+  - car-sdk-ios
+  - car-wrapper-flutter
+  - car-wrapper-reactnative
+
+tickets:
+  prefix: "CAR"
+  service_desk_prefix: "SUP"
