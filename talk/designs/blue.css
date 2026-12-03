@@ -1,0 +1,71 @@
+/* Design "Blue": light pages, one bright blue, dark screens.
+   Colours and decoration only. Type, sizes and layout are the deck's own, so every line
+   breaks where it breaks today. Loaded after slides.css. */
+
+:root {
+  --bg: #f8f8f9;
+  --bg-alt: #ffffff;
+  --fg: #1e2228;
+  --muted: #666b73;
+  --accent: #0084e6;        /* blue for text on a light page */
+  --accent-fill: #0099ff;   /* the bright blue, for bars, borders and the cover */
+  --green: #37c28b;
+  --red: #e5484d;
+  --blue: #0084e6;
+  --line: #dfe2e7;
+  --bar: #c6ccd5;
+  --r-main-color: #1e2228;
+  --r-heading-color: #1e2228;
+  --r-background-color: #f8f8f9;
+  --r-link-color: #0084e6;
+}
+.reveal { color: var(--fg); }
+
+/* A blue stripe along the top of every page */
+body.reveal-viewport::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 0.9vh; background: var(--accent-fill); z-index: 0; }
+
+/* Page furniture */
+.reveal .progress { color: var(--accent-fill); background: rgba(30, 34, 40, 0.08); }
+.reveal .slide-number { background: none; }
+.slide-menu-button { filter: grayscale(1); opacity: 0.4; }
+.reveal table th, .reveal table td { border-bottom-color: var(--line); }
+
+/* The cover: white on blue */
+.reveal .backgrounds > .slide-background:first-child { background-color: #0099ff !important; }
+.reveal .slides section#title-slide h1, .reveal .slides section#title-slide .quarto-title-author-name { color: #ffffff; }
+.reveal .slides section#title-slide .subtitle { color: rgba(255, 255, 255, 0.9); }
+/* ...inside the four corners of a scan frame. Drawn on the cover's background layer, in slide
+   pixels (--u), so the title block stays exactly where it is. */
+.reveal .backgrounds > .slide-background:first-child::after { content: ""; position: absolute; left: 50%; top: 50%;
+  --u: min(0.0575vw, 0.10222vh); --c: rgba(255, 255, 255, 0.95); --l: calc(90 * var(--u)); --t: calc(8 * var(--u));
+  width: calc(1012 * var(--u)); height: calc(390 * var(--u)); transform: translate(-50%, -50%);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left bottom / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right bottom / var(--t) var(--l) no-repeat; }
+.reveal.has-dark-background .footer, .reveal.has-light-background .footer,
+.reveal.has-dark-background .slide-number, .reveal.has-light-background .slide-number { color: rgba(255, 255, 255, 0.85); }
+
+/* Cards: white on the light page, with a hairline and a soft shadow */
+.demo .disk, .stack .box, .roommap .where, .levels .lvl, .reveal .buckets .bucket, .span2 .seg {
+  box-shadow: 0 0 0 1px var(--line), 0 8px 22px rgba(20, 30, 50, 0.06); }
+.demo.cc .disk { border-color: transparent; }
+.stack .box.core { border-color: var(--accent-fill); box-shadow: none; }
+.span2 .seg.now { border-color: var(--accent-fill); box-shadow: none; }
+
+/* Screens stay dark: the terminal windows keep their own colours */
+.demo.cc > div:first-child, .term {
+  --fg: #f2f4f7; --muted: #9aa3b2; --accent: #4db8ff;
+  background: #12161c; border-color: #2a323e; box-shadow: 0 16px 36px rgba(20, 30, 50, 0.2); }
+.demo.cc > div:first-child::before, .term::before { background-color: #1b212a; border-bottom-color: #2a323e; }
+.demo.cc .ask { border-color: #465163; }
+
+/* Bars and figures */
+.figs .vb i, .split .a { background: var(--bar); }
+.figs .vb.now i { background: var(--accent-fill); }
+.split .b { background: var(--accent-fill); color: #04253f; }
+
+/* Logos and the QR code on a light page */
+.reveal .sdkgrid .logo img { filter: invert(0.85); }
+.reveal .fin .qr { box-shadow: 0 0 0 1px var(--line), 0 8px 22px rgba(20, 30, 50, 0.08); }
